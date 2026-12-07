@@ -1,29 +1,809 @@
+:root
+{
+    color-scheme: light;
+    --ink: #24382f;
+    --muted: #718078;
+    --green: #2f7657;
+    --green-dark: #245e45;
+    --green-soft: #eaf3ed;
+    --line: #e8ede8;
+    --page: #f5f7f2;
+}
+
 body
 {
-    background-color: #f5f5f5;
+    min-width: 320px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+textarea,
+select
+{
+    font: inherit;
+}
+
+.app-shell
+{
+    max-width: 1120px;
+}
+
+.app-header
+{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-mark
+{
+    display: grid;
+    width: 58px;
+    height: 58px;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 18px;
+    background: #e5f0e8;
+    font-size: 29px;
+}
+
+.eyebrow
+{
+    color: var(--green);
+    font-size: 0.69rem;
+    font-weight: 750;
+    letter-spacing: 0.09em;
+}
+
+h1,
+h2,
+h3,
+p
+{
+    color: var(--ink);
 }
 
 h1
 {
-    margin-bottom: 5px;
+    margin: 0;
+    font-size: clamp(1.7rem, 3vw, 2.25rem);
+    font-weight: 750;
+    letter-spacing: -0.04em;
 }
 
-h2
+.header-copy
 {
-    font-size: 24px;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 0.96rem;
 }
 
-.container
+.save-status
 {
-    max-width: 900px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid #dce9df;
+    border-radius: 999px;
+    background: #fff;
+    color: #52705e;
+    font-size: 0.77rem;
+    font-weight: 650;
+    white-space: nowrap;
 }
 
-.card
+.status-dot
+{
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #43a26f;
+}
+
+.save-status.is-warning
+{
+    border-color: #f0d79a;
+    color: #8c6516;
+}
+
+.save-status.is-warning .status-dot
+{
+    background: #d59b28;
+}
+
+.panel
+{
+    padding: clamp(19px, 3vw, 26px);
+    border: 1px solid rgba(34, 61, 46, 0.05);
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(41, 63, 48, 0.045);
+}
+
+.panel-heading
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.panel-heading h2
+{
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 720;
+    letter-spacing: -0.025em;
+}
+
+.heading-icon,
+.weather-icon
+{
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--green-soft);
+    color: var(--green);
+    font-size: 1.35rem;
+    font-weight: 400;
+}
+
+.weather-icon
+{
+    background: #fff5d9;
+    color: #bd8522;
+}
+
+.form-label
+{
+    margin-bottom: 6px;
+    color: #43574b;
+    font-size: 0.81rem;
+    font-weight: 650;
+}
+
+.optional-label
+{
+    color: #8b978f;
+    font-size: 0.76rem;
+    font-weight: 450;
+}
+
+.form-control,
+.form-select
+{
+    min-height: 43px;
+    border-color: #dfe7e1;
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 0.9rem;
+}
+
+textarea.form-control
+{
+    min-height: 88px;
+    resize: vertical;
+}
+
+.form-control::placeholder
+{
+    color: #a1aba4;
+}
+
+.form-control:focus,
+.form-select:focus
+{
+    border-color: #86b89a;
+    box-shadow: 0 0 0 0.2rem rgba(47, 118, 87, 0.12);
+}
+
+.btn
 {
     border-radius: 10px;
+    font-weight: 650;
 }
 
-#walkList
+.btn-primary
 {
-    margin-top: 10px;
+    border-color: var(--green);
+    background: var(--green);
+}
+
+.btn-primary:hover,
+.btn-primary:focus
+{
+    border-color: var(--green-dark);
+    background: var(--green-dark);
+}
+
+.btn-outline-primary
+{
+    border-color: #b8d3c0;
+    color: var(--green-dark);
+}
+
+.btn-outline-primary:hover
+{
+    border-color: var(--green);
+    background: var(--green);
+}
+
+.message
+{
+    margin: -5px 0 18px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+}
+
+.message-info
+{
+    background: #eef5f8;
+    color: #385b6d;
+}
+
+.message-success
+{
+    background: #eaf5ed;
+    color: #2d6b47;
+}
+
+.message-warning
+{
+    background: #fff6df;
+    color: #795d20;
+}
+
+.message-error
+{
+    background: #fff0ed;
+    color: #934235;
+}
+
+.week-panel
+{
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(235, 245, 236, 0.9), transparent 42%),
+        #fff;
+}
+
+.week-picker
+{
+    width: 155px;
+}
+
+.week-picker .form-control
+{
+    font-size: 0.78rem;
+}
+
+.week-total-row
+{
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -2px 0 10px;
+}
+
+.small-label,
+.summary-label
+{
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.week-total
+{
+    font-size: 1.85rem;
+    font-weight: 760;
+    letter-spacing: -0.05em;
+}
+
+.week-total span:last-child
+{
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 550;
+    letter-spacing: 0;
+}
+
+.chart-filter-label
+{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.78rem;
+}
+
+.chart-filter-label .form-select
+{
+    width: auto;
+    max-width: 145px;
+    min-height: 35px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    font-size: 0.78rem;
+}
+
+.weekly-chart
+{
+    display: grid;
+    min-height: 150px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(7px, 2vw, 17px);
+    padding: 12px 4px 0;
+}
+
+.chart-day
+{
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+}
+
+.chart-value
+{
+    min-height: 16px;
+    color: #65766a;
+    font-size: 0.7rem;
+    font-weight: 650;
+}
+
+.chart-track
+{
+    display: flex;
+    width: min(100%, 40px);
+    height: 92px;
+    align-items: flex-end;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f0f4f0;
+}
+
+.chart-bar
+{
+    width: 100%;
+    border-radius: 8px 8px 3px 3px;
+    background: linear-gradient(180deg, #75bd8d, #39845e);
+    transition: height 180ms ease;
+}
+
+.chart-bar-empty
+{
+    background: #dfe8e0;
+}
+
+.chart-day-name
+{
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 650;
+}
+
+.chart-caption
+{
+    margin-top: 9px;
+    color: #87948a;
+    font-size: 0.72rem;
+    text-align: center;
+}
+
+.history-heading
+{
+    margin-bottom: 18px;
+}
+
+.history-heading .btn
+{
+    white-space: nowrap;
+}
+
+.summary-strip
+{
+    display: flex;
+    gap: 26px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    background: #f6f8f5;
+}
+
+.summary-strip > div
+{
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+}
+
+.summary-value
+{
+    color: var(--green-dark);
+    font-size: 1.1rem;
+    font-weight: 760;
+}
+
+.summary-label
+{
+    font-size: 0.73rem;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.filters
+{
+    display: grid;
+    grid-template-columns: minmax(140px, 1.4fr) minmax(112px, 1fr) minmax(112px, 1fr) auto;
+    align-items: end;
+    gap: 10px;
+    margin: 18px 0 13px;
+}
+
+.filters .form-label
+{
+    display: block;
+    font-size: 0.72rem;
+}
+
+.filters .form-control
+{
+    min-height: 37px;
+    font-size: 0.78rem;
+}
+
+.filters .btn-link
+{
+    min-height: 37px;
+    padding: 0 3px;
+    color: var(--green);
+    text-decoration: none;
+}
+
+.filter-message
+{
+    margin-bottom: 10px;
+    color: #934235;
+    font-size: 0.8rem;
+}
+
+.walk-list
+{
+    display: grid;
+    gap: 10px;
+}
+
+.walk-card
+{
+    padding: 15px 16px 11px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: #fff;
+}
+
+.walk-card-top
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.walk-dog-name
+{
+    overflow-wrap: anywhere;
+    margin: 0;
+    font-size: 0.99rem;
+    font-weight: 730;
+}
+
+.minutes-pill
+{
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: var(--green-soft);
+    color: var(--green-dark);
+    font-size: 0.72rem;
+    font-weight: 720;
+    white-space: nowrap;
+}
+
+.walk-date
+{
+    margin: 5px 0 8px;
+    color: #849087;
+    font-size: 0.74rem;
+}
+
+.walk-note
+{
+    overflow-wrap: anywhere;
+    margin-bottom: 5px;
+    color: #52645a;
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+}
+
+.walk-actions
+{
+    display: flex;
+    justify-content: flex-end;
+    gap: 7px;
+    margin-top: 2px;
+}
+
+.walk-actions .btn
+{
+    padding: 3px 5px;
+    font-size: 0.75rem;
+    text-decoration: none;
+}
+
+.empty-state
+{
+    padding: 28px 15px;
+    border: 1px dashed #d8e2d9;
+    border-radius: 13px;
+    background: #fbfcfa;
+    text-align: center;
+}
+
+.empty-icon
+{
+    display: block;
+    margin-bottom: 7px;
+    font-size: 1.7rem;
+}
+
+.empty-title
+{
+    margin: 0 0 4px;
+    font-weight: 700;
+}
+
+.empty-copy
+{
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+}
+
+.history-footer
+{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    color: #829087;
+    font-size: 0.73rem;
+}
+
+.history-footer .btn
+{
+    padding-right: 0;
+    font-size: 0.74rem;
+    text-decoration: none;
+}
+
+.weather-panel
+{
+    background: linear-gradient(135deg, #fff 40%, #fffaf0 100%);
+}
+
+.weather-form .input-group .form-control
+{
+    border-radius: 10px 0 0 10px;
+}
+
+.weather-form .input-group .btn
+{
+    border-radius: 0 10px 10px 0;
+}
+
+.weather-message
+{
+    min-height: 23px;
+    color: var(--muted);
+    font-size: 0.83rem;
+}
+
+.weather-result
+{
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 12px;
+    color: var(--ink);
+}
+
+.weather-location,
+.weather-description,
+.weather-details,
+.weather-updated
+{
+    margin: 0;
+}
+
+.weather-location
+{
+    font-size: 0.81rem;
+    font-weight: 700;
+}
+
+.weather-temperature
+{
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    margin: 0;
+    color: #aa7623;
+    font-size: 1.7rem;
+    font-weight: 760;
+}
+
+.weather-description
+{
+    color: #73613e;
+    font-size: 0.77rem;
+}
+
+.weather-details,
+.weather-updated
+{
+    grid-column: 1 / -1;
+    margin-top: 7px;
+    color: #7f877f;
+    font-size: 0.73rem;
+}
+
+.weather-updated
+{
+    margin-top: 3px;
+    font-size: 0.68rem;
+}
+
+.weather-error
+{
+    color: #934235;
+}
+
+.weather-credit
+{
+    color: #939d94;
+    font-size: 0.69rem;
+}
+
+.weather-credit a
+{
+    color: #657b6c;
+}
+
+.app-footer
+{
+    color: #859188;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+:focus-visible
+{
+    outline: 3px solid #e1ae42;
+    outline-offset: 3px;
+}
+
+@media (max-width: 991.98px)
+{
+    .app-header
+    {
+        flex-wrap: wrap;
+    }
+
+    .save-status
+    {
+        margin-left: 74px;
+    }
+}
+
+@media (max-width: 575.98px)
+{
+    .app-shell
+    {
+        padding-top: 20px !important;
+    }
+
+    .app-header
+    {
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .brand-mark
+    {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        font-size: 23px;
+    }
+
+    .app-header > div:nth-child(2)
+    {
+        flex: 1 1 calc(100% - 60px);
+    }
+
+    .header-copy
+    {
+        max-width: 33ch;
+        font-size: 0.86rem;
+    }
+
+    .save-status
+    {
+        margin-left: 58px;
+        padding: 7px 10px;
+        font-size: 0.71rem;
+    }
+
+    .panel
+    {
+        border-radius: 16px;
+    }
+
+    .filters
+    {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .filter-search
+    {
+        grid-column: 1 / -1;
+    }
+
+    .filters .btn-link
+    {
+        justify-self: start;
+    }
+
+    .summary-strip
+    {
+        justify-content: space-between;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .summary-strip > div
+    {
+        gap: 5px;
+    }
+
+    .summary-label
+    {
+        font-size: 0.66rem;
+    }
+
+    .week-picker
+    {
+        width: 135px;
+    }
+
+    .history-heading
+    {
+        align-items: flex-start;
+    }
+
+    .history-heading .btn
+    {
+        padding: 6px 8px;
+        font-size: 0.72rem;
+    }
 }

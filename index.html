@@ -1,81 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Dog Walking Tracker</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
-</head>
-
-<body>
-
-    <div class="container mt-4">
-
-        <h1>Dog Walking Tracker</h1>
-
-        <p>Use this page to keep track of dog walks.</p>
-
-        <div class="card p-3 mb-4">
-
-            <h2>Add a Walk</h2>
-
-            <form id="walkForm">
-
-                <div class="mb-3">
-                    <label for="dogName" class="form-label">Dog Name</label>
-                    <input type="text" id="dogName" class="form-control">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="theme-color" content="#f5f7f2" />
+        <title>Dog Walking Tracker</title>
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="./style.css" />
+    </head>
+    <body>
+        <main class="container app-shell py-4 py-lg-5">
+            <header class="app-header mb-4 mb-lg-5">
+                <div class="brand-mark" aria-hidden="true">🐾</div>
+                <div>
+                    <p class="eyebrow mb-1">A simple way to keep up</p>
+                    <h1>Dog Walking Tracker</h1>
+                    <p class="header-copy mb-0">Save each walk, keep notes, and see how much time you spent outside.</p>
                 </div>
-
-                <div class="mb-3">
-                    <label for="walkDate" class="form-label">Date</label>
-                    <input type="date" id="walkDate" class="form-control">
+                <div class="save-status ms-lg-auto" id="saveStatus" role="status">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>Walks save on this device</span>
                 </div>
+            </header>
 
-                <div class="mb-3">
-                    <label for="walkTime" class="form-label">Walk Time in Minutes</label>
-                    <input type="number" id="walkTime" class="form-control">
+            <div class="row g-4 align-items-start">
+                <section class="col-12 col-lg-5" aria-labelledby="formTitle">
+                    <div class="panel form-panel">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow mb-1" id="formEyebrow">ADD TO YOUR LOG</p>
+                                <h2 id="formTitle">Add a walk</h2>
+                            </div>
+                            <span class="heading-icon" aria-hidden="true">＋</span>
+                        </div>
+
+                        <div id="formMessage" class="message d-none" role="alert"></div>
+
+                        <form id="walkForm" novalidate>
+                            <div class="mb-3">
+                                <label for="dogName" class="form-label">Dog's name</label>
+                                <input
+                                    type="text"
+                                    id="dogName"
+                                    class="form-control"
+                                    maxlength="50"
+                                    autocomplete="off"
+                                    placeholder="For example, Max"
+                                    required
+                                />
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-12 col-sm-6 mb-1">
+                                    <label for="walkDate" class="form-label">Walk date</label>
+                                    <input type="date" id="walkDate" class="form-control" required />
+                                </div>
+                                <div class="col-12 col-sm-6 mb-1">
+                                    <label for="walkMinutes" class="form-label">Minutes</label>
+                                    <input
+                                        type="number"
+                                        id="walkMinutes"
+                                        class="form-control"
+                                        min="1"
+                                        max="1440"
+                                        step="1"
+                                        placeholder="25"
+                                        required
+                                    />
+                                </div>
+                            </div>
+                            <div class="mt-3 mb-4">
+                                <label for="walkNotes" class="form-label">Notes <span class="optional-label">(optional)</span></label>
+                                <textarea
+                                    id="walkNotes"
+                                    class="form-control"
+                                    rows="3"
+                                    maxlength="400"
+                                    placeholder="Anything you want to remember?"
+                                ></textarea>
+                            </div>
+                            <div class="d-flex flex-wrap gap-2">
+                                <button type="submit" class="btn btn-primary" id="saveWalkButton">Add walk</button>
+                                <button type="button" class="btn btn-outline-secondary d-none" id="cancelEditButton">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <section class="panel weather-panel mt-4" aria-labelledby="weatherTitle">
+                        <div class="panel-heading">
+                            <div>
+                                <p class="eyebrow mb-1">BEFORE THE NEXT WALK</p>
+                                <h2 id="weatherTitle">Weather check</h2>
+                            </div>
+                            <span class="weather-icon" aria-hidden="true">☀</span>
+                        </div>
+                        <form id="weatherForm" class="weather-form">
+                            <label for="cityName" class="form-label">City</label>
+                            <div class="input-group">
+                                <input type="text" id="cityName" class="form-control" value="Denver" maxlength="80" required />
+                                <button class="btn btn-outline-primary" type="submit" id="weatherButton">Check</button>
+                            </div>
+                        </form>
+                        <div id="weatherMessage" class="weather-message mt-3" role="status" aria-live="polite">
+                            Choose a city to see the current weather.
+                        </div>
+                        <p class="weather-credit mt-3 mb-0">Weather from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></p>
+                    </section>
+                </section>
+
+                <div class="col-12 col-lg-7">
+                    <section class="panel week-panel mb-4" aria-labelledby="weekTitle">
+                        <div class="panel-heading align-items-start">
+                            <div>
+                                <p class="eyebrow mb-1">YOUR WEEK AT A GLANCE</p>
+                                <h2 id="weekTitle">Walk time</h2>
+                            </div>
+                            <div class="week-picker">
+                                <label for="weekPicker" class="visually-hidden">Choose a week</label>
+                                <input type="week" id="weekPicker" class="form-control form-control-sm" />
+                            </div>
+                        </div>
+                        <div class="week-total-row">
+                            <div>
+                                <p class="small-label mb-1">TOTAL THIS WEEK</p>
+                                <p class="week-total mb-0"><span id="weekTotal">0</span> <span>min</span></p>
+                            </div>
+                            <label for="chartDogFilter" class="chart-filter-label">Show
+                                <select id="chartDogFilter" class="form-select form-select-sm d-inline-block">
+                                    <option value="all">All dogs</option>
+                                </select>
+                            </label>
+                        </div>
+                        <div id="weeklyChart" class="weekly-chart" role="img" aria-label="Walk minutes for each day of the selected week"></div>
+                        <p class="chart-caption mb-0" id="weekRangeLabel"></p>
+                    </section>
+
+                    <section class="panel history-panel" aria-labelledby="historyTitle">
+                        <div class="panel-heading history-heading">
+                            <div>
+                                <p class="eyebrow mb-1">YOUR SAVED WALKS</p>
+                                <h2 id="historyTitle">Walk history</h2>
+                            </div>
+                            <button type="button" id="downloadButton" class="btn btn-outline-primary btn-sm">Download CSV</button>
+                        </div>
+
+                        <div class="summary-strip" aria-label="Walk summary">
+                            <div><span class="summary-value" id="walkCount">0</span><span class="summary-label">walks saved</span></div>
+                            <div><span class="summary-value" id="allMinutes">0</span><span class="summary-label">minutes total</span></div>
+                        </div>
+
+                        <div class="filters">
+                            <div class="filter-search">
+                                <label for="dogSearch" class="form-label">Find a dog</label>
+                                <input type="search" id="dogSearch" class="form-control form-control-sm" placeholder="Type a name" />
+                            </div>
+                            <div>
+                                <label for="dateFrom" class="form-label">From</label>
+                                <input type="date" id="dateFrom" class="form-control form-control-sm" />
+                            </div>
+                            <div>
+                                <label for="dateTo" class="form-label">To</label>
+                                <input type="date" id="dateTo" class="form-control form-control-sm" />
+                            </div>
+                            <button type="button" id="resetFiltersButton" class="btn btn-link btn-sm">Reset</button>
+                        </div>
+
+                        <div id="filterMessage" class="filter-message d-none" role="status"></div>
+                        <div id="walkList" class="walk-list" aria-live="polite"></div>
+                        <div class="history-footer">
+                            <span id="resultCount">0 walks shown</span>
+                            <button type="button" id="clearWalksButton" class="btn btn-link btn-sm text-danger">Clear all walks</button>
+                        </div>
+                    </section>
                 </div>
-
-                <div class="mb-3">
-                    <label for="walkNotes" class="form-label">Notes</label>
-                    <textarea id="walkNotes" class="form-control"></textarea>
-                </div>
-
-                <button type="submit" class="btn btn-primary">
-                    Add Walk
-                </button>
-
-            </form>
-
-        </div>
-
-        <div class="card p-3">
-
-            <h2>Walk History</h2>
-
-            <div id="walkList">
-                <p>No walks added yet.</p>
             </div>
 
-            <button id="clearWalks" class="btn btn-secondary mt-2">
-                Clear Walks
-            </button>
+            <footer class="app-footer mt-4">
+                <p class="mb-0">Your walk notes stay in this browser on this device.</p>
+            </footer>
+        </main>
 
-        </div>
-
-    </div>
-
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="script.js"></script>
-
-</body>
-
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <script type="module" src="/src/main.js"></script>
+    </body>
 </html>

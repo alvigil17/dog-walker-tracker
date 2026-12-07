@@ -1,0 +1,24 @@
+{
+    "name": "dog-walking-tracker",
+    "version": "1.0.0",
+    "private": true,
+    "type": "module",
+    "engines": {
+        "node": "^20.19.0 || ^22.13.0 || >=24.0.0"
+    },
+    "scripts": {
+        "dev": "vite",
+        "check": "tsc --noEmit",
+        "lint": "eslint .",
+        "build": "npm run check && npm run lint && vite build",
+        "preview": "vite preview"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/jquery": "^3.5.34",
+        "eslint": "^10.16.0",
+        "globals": "^17.15.0",
+        "typescript": "^7.0.2",
+        "vite": "^8.4.1"
+    }
+}

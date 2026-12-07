@@ -1,0 +1,20 @@
+[
+    {
+        "dogName": "Max",
+        "date": "2026-12-01",
+        "minutes": 25,
+        "notes": "Walked around the neighborhood."
+    },
+    {
+        "dogName": "Bella",
+        "date": "2026-12-03",
+        "minutes": 40,
+        "notes": "Went to the park."
+    },
+    {
+        "dogName": "Max",
+        "date": "2026-12-05",
+        "minutes": 30,
+        "notes": "Nice morning walk."
+    }
+]
